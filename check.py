@@ -18,6 +18,9 @@ for r in routes:
     for i, s in enumerate(r["stops"]):
         assert s["place"] in ids, f"{r['id']}: unknown place {s['place']}"
         assert i == 0 or "leg" in s, f"{r['id']}: stop {i + 1} needs a leg"
+        if "spend" in s:
+            lo, hi = s["spend"]
+            assert 0 <= lo <= hi, f"{r['id']}: spend must be [min, max]"
         if "leg" in s:
             assert s["leg"]["mode"] in {"walk", "transit", "app"}, f"{r['id']}: bad leg mode"
             assert s["leg"]["text"]["pt"] and s["leg"]["text"]["en"], f"{r['id']}: leg text needs pt and en"

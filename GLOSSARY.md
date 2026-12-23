@@ -22,5 +22,8 @@ Rota montada pela Curadoria em torno de um bairro ou tema.
 Rota montada por uma pessoa visitante, visível só para ela.
 
 **Tier de preço**:
-Faixa de gasto típico por pessoa em uma parada num Lugar, de `$` a `$$$$`.
+Faixa de gasto típico por pessoa numa visita avulsa a um Lugar, de `$` a `$$$$`.
 _Avoid_: valor, custo (reservado para o total de uma Rota)
+
+**Gasto da parada**:
+Faixa em reais que uma pessoa gasta num Lugar dentro de uma Rota específica, em geral menor que numa visita avulsa.

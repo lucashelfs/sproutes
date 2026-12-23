@@ -101,6 +101,7 @@ header h1 {
 .unverified { font-style: italic; }
 .address { margin: 0.1rem 0 0; font-size: 0.85rem; color: var(--muted); }
 .notes { margin: 0.5rem 0; max-width: 34em; }
+.spend { margin: 0 0 0.75rem; font-size: 0.85rem; color: var(--muted); }
 .tags { display: flex; flex-wrap: wrap; gap: 0.3rem; list-style: none; padding: 0; margin: 0.5rem 0 0; }
 .tags li { font-size: 0.85rem; padding: 0 0.45rem; border-radius: 3px; background: #efede9; }
 .maps-link { display: inline-block; margin-top: 0.4rem; padding: 0.25rem 0; font-size: 0.85rem; color: var(--placa); }

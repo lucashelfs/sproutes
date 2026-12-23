@@ -14,6 +14,7 @@ const STRINGS = {
     priceLabel: "Preço",
     back: "← Voltar",
     perPerson: "por pessoa",
+    stopSpend: "Gasto nesta parada",
     estimate: "Estimativa sem transporte",
     unverified: "preço estimado, não conferido",
     openInMaps: "Abrir no Google Maps",
@@ -39,6 +40,7 @@ const STRINGS = {
     priceLabel: "Price",
     back: "← Back",
     perPerson: "per person",
+    stopSpend: "Spend at this stop",
     estimate: "Estimate, transport not included",
     unverified: "estimated price, not checked",
     openInMaps: "Open in Google Maps",
@@ -87,12 +89,13 @@ function link(text, href) {
   return a;
 }
 
-// Sum of the stops' Tier ranges, e.g. $ + $$ = "R$60–180"; open-ended if any stop is $$$$.
+// Sum per stop of its `spend`, else its Place's Tier range; open-ended if a $$$$ Tier is used.
 function costRange(stops) {
   let min = 0, max = 0;
-  for (const p of stops) {
-    min += PRICE_RANGES[p.price - 1][0];
-    max += PRICE_RANGES[p.price - 1][1];
+  for (const s of stops) {
+    const [lo, hi] = s.spend || PRICE_RANGES[byId[s.place].price - 1];
+    min += lo;
+    max += hi;
   }
   return max === Infinity ? `R$${min}+` : `R$${min}–${max}`;
 }
@@ -145,12 +148,13 @@ function renderPanel() {
     const stops = route.stops.map((s) => byId[s.place]);
     panel.append(button("back", t("back"), () => select()), el("h2", null, tx(route.title)));
     if (route.description) panel.append(el("p", "hint", tx(route.description)));
-    panel.append(el("p", "cost", `${costRange(stops)} ${t("perPerson")}`), el("p", "hint", t("estimate")));
+    panel.append(el("p", "cost", `${costRange(route.stops)} ${t("perPerson")}`), el("p", "hint", t("estimate")));
     panel.append(link(t("directions"), directionsUrl(stops)));
     route.stops.forEach((s, i) => {
       if (s.leg) panel.append(el("p", "leg", `${t("modes")[s.leg.mode]}: ${tx(s.leg.text)}`));
       panel.append(card(stops[i], i + 1));
       if (s.note) panel.append(el("p", "notes", tx(s.note)));
+      if (s.spend) panel.append(el("p", "spend", `${t("stopSpend")}: R$${s.spend[0]}–${s.spend[1]}`));
     });
     return;
   }

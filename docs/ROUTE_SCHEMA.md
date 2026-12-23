@@ -21,7 +21,8 @@ O exemplo abaixo só ilustra o formato. Não é uma Rota curada.
       {
         "place": "bar-da-dona-iria",
         "leg": { "mode": "walk", "text": { "pt": "A pé, 4 min.", "en": "4 min walk." } },
-        "note": { "pt": "Feche a noite aqui.", "en": "End the night here." }
+        "note": { "pt": "Feche a noite aqui.", "en": "End the night here." },
+        "spend": [40, 60]
       }
     ]
   }
@@ -43,5 +44,6 @@ O exemplo abaixo só ilustra o formato. Não é uma Rota curada.
 | `stops[].leg.mode` | sim, se houver `leg` | `walk`, `transit` ou `app` |
 | `stops[].leg.text` | sim, se houver `leg` | instrução escrita à mão, `pt` e `en` |
 | `stops[].note` | não | dica da parada dentro desta Rota, `pt` e `en` |
+| `stops[].spend` | não | Gasto da parada, `[min, max]` em R$ por pessoa |
 
-Não se escreve na Rota: custo (soma dos Tiers de preço dos Lugares) nem coordenadas (vêm do Lugar).
+Não se escreve na Rota: o total (soma, por parada, do `spend` ou, sem ele, do Tier de preço do Lugar) nem coordenadas (vêm do Lugar).
