@@ -25,7 +25,7 @@ const STRINGS = {
       brasileira: "Brasileira", japonesa: "Japonesa", mexicana: "Mexicana", tailandesa: "Tailandesa",
       hamburguer: "Hambúrguer", carnes: "Carnes", italiana: "Italiana", cervejaria: "Cervejaria",
       argentina: "Argentina", peruana: "Peruana", padaria: "Padaria", cafe: "Café", doces: "Doces",
-      arabe: "Árabe", indiana: "Indiana", francesa: "Francesa",
+      arabe: "Árabe", indiana: "Indiana", francesa: "Francesa", contemporanea: "Contemporânea", coreana: "Coreana",
     },
   },
   en: {
@@ -50,7 +50,7 @@ const STRINGS = {
       brasileira: "Brazilian", japonesa: "Japanese", mexicana: "Mexican", tailandesa: "Thai",
       hamburguer: "Burgers", carnes: "Grill", italiana: "Italian", cervejaria: "Brewery",
       argentina: "Argentinian", peruana: "Peruvian", padaria: "Bakery", cafe: "Coffee", doces: "Sweets",
-      arabe: "Arab", indiana: "Indian", francesa: "French",
+      arabe: "Arab", indiana: "Indian", francesa: "French", contemporanea: "Contemporary", coreana: "Korean",
     },
   },
 };
