@@ -1,0 +1,156 @@
+/* "Placa de rua": São Paulo's blue enamel street-name plates. Restaurant names are plates;
+   everything else stays flat and quiet. Red means one thing only: what you picked. */
+@font-face {
+  font-family: "Barlow";
+  src: url("fonts/barlow-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("fonts/barlow-condensed-600.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+:root {
+  --placa: #1e4d8f;      /* countries with restaurants, plates */
+  --placa-dark: #163b6e; /* hover */
+  --masp: #d2291c;       /* the selected country / button, nothing else */
+  --concrete: #cfcbc4;   /* countries without restaurants */
+  --haze: #e9edf1;       /* ocean */
+  --asphalt: #2e3238;    /* text */
+  --muted: #5d636b;      /* secondary text, 5.9:1 on white */
+  --line: #dedad4;
+  --condensed: "Barlow Condensed", "Arial Narrow", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: "Barlow", system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.45;
+  color: var(--asphalt);
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+}
+button { font: inherit; color: inherit; }
+
+/* ---------- header ---------- */
+header {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+header h1 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-family: var(--condensed);
+  font-weight: 600;
+  font-size: 2rem;
+  line-height: 1.1;
+  color: var(--placa);
+}
+#title-short { display: none; }
+
+#lang-switcher { display: flex; gap: 0.25rem; flex-shrink: 0; }
+#lang-switcher button {
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 3px;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+#lang-switcher button.active { background: var(--placa); border-color: var(--placa); color: #fff; }
+
+/* ---------- map ---------- */
+#layout { display: flex; flex: 1 1 auto; min-height: 0; }
+#map { flex: 1; min-width: 0; }
+.marker { width: 16px; height: 16px; padding: 0; border: 2px solid #fff; border-radius: 50%; background: var(--placa); cursor: pointer; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4); }
+.marker.picked { width: 28px; height: 28px; background: var(--masp); color: #fff; font-weight: 600; font-size: 0.85rem; }
+
+/* ---------- panel ---------- */
+#panel { width: 360px; flex-shrink: 0; padding: 1.25rem; overflow-y: auto; border-left: 1px solid var(--line); background: #fff; }
+#sheet-handle { display: none; }
+#panel h2 { margin: 1.25rem 0 0.75rem; font-family: var(--condensed); font-weight: 600; font-size: 1.25rem; }
+.hint { margin: 0 0 0.5rem; color: var(--muted); }
+.cost { margin: 0; font-family: var(--condensed); font-weight: 600; font-size: 1.5rem; }
+.leg { margin: 0 0 0.75rem; padding-left: 0.75rem; border-left: 3px dashed var(--masp); font-size: 0.9rem; }
+.filters { display: flex; gap: 0.5rem; }
+.filters select { flex: 1; min-width: 0; min-height: 2.5rem; font: inherit; font-size: 0.9rem; }
+.back, .route-button { min-height: 2.5rem; padding: 0.35rem 0.8rem; border: 1px solid var(--line); border-radius: 4px; background: #fff; color: var(--placa); cursor: pointer; }
+.route-button { display: block; width: 100%; margin-bottom: 0.5rem; text-align: left; font-family: var(--condensed); font-weight: 600; font-size: 1.1rem; }
+
+/* ---------- place: a street plate + quiet text ---------- */
+.place-card { margin: 0.75rem 0 1.75rem; }
+.plate { display: inline-block; max-width: 100%; padding: 0.35rem 0.75rem 0.45rem; border: none; border-radius: 5px; background: var(--placa); box-shadow: inset 0 0 0 3px var(--placa), inset 0 0 0 4px #fff; color: #fff; text-align: left; cursor: pointer; }
+.plate-area { display: block; font-size: 0.85rem; line-height: 1.2; opacity: 0.9; }
+.plate-name { display: block; font-family: var(--condensed); font-weight: 600; font-size: 1.25rem; line-height: 1.15; text-transform: uppercase; letter-spacing: 0.02em; }
+.meta { display: flex; flex-wrap: wrap; gap: 0 0.6rem; margin: 0.6rem 0 0; font-size: 0.85rem; color: var(--muted); }
+.price { color: var(--asphalt); }
+.unverified { font-style: italic; }
+.address { margin: 0.1rem 0 0; font-size: 0.85rem; color: var(--muted); }
+.notes { margin: 0.5rem 0; max-width: 34em; }
+.tags { display: flex; flex-wrap: wrap; gap: 0.3rem; list-style: none; padding: 0; margin: 0.5rem 0 0; }
+.tags li { font-size: 0.85rem; padding: 0 0.45rem; border-radius: 3px; background: #efede9; }
+.maps-link { display: inline-block; margin-top: 0.4rem; padding: 0.25rem 0; font-size: 0.85rem; color: var(--placa); }
+
+/* ---------- portrait phones: thin header, full-screen map, pull-up panel.
+   Same query as PHONE in app.js. ---------- */
+@media (max-width: 700px) and (orientation: portrait) {
+  header { gap: 0.5rem; padding: 0.4rem 0.75rem; }
+
+  #layout { position: relative; }
+  #panel {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+    width: auto;
+    /* collapsed: handle + filters */
+    height: 5.25rem;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    overflow: hidden;
+    border: none;
+    border-radius: 10px 10px 0 0;
+    box-shadow: 0 -1px 6px rgba(30, 77, 143, 0.25);
+    transition: height 0.25s ease;
+  }
+  #panel[data-sheet="half"] { height: 50%; }
+  #panel[data-sheet="full"] { height: 90%; }
+  #sheet-handle { display: block; flex: 0 0 auto; width: 100%; height: 2rem; border: none; background: none; cursor: pointer; }
+  #sheet-handle::before { content: ""; display: block; width: 2.5rem; height: 0.3rem; margin: 0 auto; border-radius: 999px; background: var(--concrete); }
+  #panel-body { flex: 1; min-height: 0; overflow-y: auto; padding: 0 1rem 1rem; }
+  #panel[data-sheet="collapsed"] #panel-body { overflow: hidden; }
+}
+
+/* short screens (phone landscape): give the map the height */
+@media (max-height: 500px) {
+  header { padding: 0.35rem 1rem; }
+  header h1 { font-size: 1.25rem; }
+  #panel { width: 280px; padding: 1rem; }
+}
+
+:focus-visible { outline: 2px solid var(--asphalt); outline-offset: 2px; }
+
+/* touch screens: language buttons big enough to tap */
+@media (pointer: coarse) {
+  #lang-switcher button { min-width: 2.5rem; min-height: 2.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #panel { transition: none; }
+}

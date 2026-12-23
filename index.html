@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>sproutes: rotas de comida e bebida em São Paulo</title>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.css"
+    integrity="sha256-qx5w1Z7EBGW65+cDDaLzzPKBM/1QLmK9WY7vut/XpzI=" crossorigin="" />
+  <link rel="stylesheet" href="style.css?v=2026-12-23" />
+  <link rel="icon" href="data:," />
+</head>
+<body>
+  <header>
+    <h1>sproutes</h1>
+    <div id="lang-switcher">
+      <button type="button" data-lang="pt">PT</button>
+      <button type="button" data-lang="en">EN</button>
+    </div>
+  </header>
+  <div id="layout">
+    <div id="map"></div>
+    <aside id="panel" data-sheet="collapsed">
+      <button type="button" id="sheet-handle"></button>
+      <div id="panel-body"></div>
+    </aside>
+  </div>
+
+  <script src="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.js"
+    integrity="sha256-6ZgdNFWrBbxJPxG37BYUjURFM1ci3B9I7/uKvM+Jbbk=" crossorigin=""></script>
+  <script src="app.js?v=2026-12-23"></script>
+</body>
+</html>
