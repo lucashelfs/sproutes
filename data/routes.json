@@ -1,1 +1,52 @@
-[]
+[
+  {
+    "id": "petiscos-e-cervejas-santa-cecilia",
+    "title": {
+      "pt": "Petiscos e cervejas na Santa Cecília",
+      "en": "Snacks and beers in Santa Cecília"
+    },
+    "description": {
+      "pt": "Um rolê para comer bons petiscos e tomar boas cervejas. Boa de ser feita a pé.",
+      "en": "A crawl for good bar snacks and good beer. Easy to do on foot."
+    },
+    "neighborhood": "Santa Cecília",
+    "theme": "boteco",
+    "stops": [
+      {
+        "place": "bagaceira",
+        "note": {
+          "pt": "Tome o caju amigo e coma o bolovo.",
+          "en": "Have the caju amigo and eat the bolovo (Scotch egg)."
+        }
+      },
+      {
+        "place": "moela",
+        "leg": {
+          "mode": "walk",
+          "text": {
+            "pt": "A pé, cerca de 4 min.",
+            "en": "About 4 min."
+          }
+        },
+        "note": {
+          "pt": "Peça os bolinhos ou a salada de maionese.",
+          "en": "Order the bolinhos (fritters) or the salada de maionese (Brazilian potato salad)."
+        }
+      },
+      {
+        "place": "cervejaria-dogma",
+        "leg": {
+          "mode": "walk",
+          "text": {
+            "pt": "A pé, cerca de 1 min.",
+            "en": "About 1 min."
+          }
+        },
+        "note": {
+          "pt": "Tome a Sourmind.",
+          "en": "Have the Sourmind."
+        }
+      }
+    ]
+  }
+]
